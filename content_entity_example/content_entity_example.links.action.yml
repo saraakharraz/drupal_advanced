@@ -1,0 +1,39 @@
+content_entity_example.contact_add:
+  # Which route will be called by the link
+  route_name: content_entity_example.contact_add
+  title: 'Add contact'
+
+  # Where will the link appear, defined by route name.
+  appears_on:
+    - entity.content_entity_example_contact.collection
+    - entity.content_entity_example_contact.canonical
+
+news.add_form:
+  title: 'Add news'
+  route_name: entity.news.add_form
+  appears_on:
+    - entity.news.collection
+
+event.add_form:
+  title: 'Add event'
+  route_name: entity.event.add_form
+  appears_on:
+    - entity.event.collection
+
+content_entity_example_test_entity_update_mod.add_form:
+  title: 'Add test_entity_update_mod'
+  route_name: entity.content_entity_example_test_entity_update_mod.add_form
+  appears_on:
+    - entity.content_entity_example_test_entity_update_mod.collection
+
+test_update_entity_mod.add_form:
+  title: 'Add test_update_entity_mod'
+  route_name: entity.test_update_entity_mod.add_form
+  appears_on:
+    - entity.test_update_entity_mod.collection
+
+test.add_form:
+  title: 'Add test'
+  route_name: entity.test.add_form
+  appears_on:
+    - entity.test.collection

@@ -1,0 +1,128 @@
+contact.settings:
+  title: 'Contact Settings'
+  route_name: content_entity_example.contact_settings
+  base_route: content_entity_example.contact_settings
+
+entity.contact.view:
+  title: 'View'
+  route_name: entity.content_entity_example_contact.canonical
+  base_route: entity.content_entity_example_contact.canonical
+
+entity.contact.edit_form:
+  title: 'Edit'
+  route_name: entity.content_entity_example_contact.edit_form
+  base_route: entity.content_entity_example_contact.canonical
+
+entity.contact.delete_form:
+  title: 'Delete'
+  route_name:  entity.content_entity_example_contact.delete_form
+  base_route:  entity.content_entity_example_contact.canonical
+  weight: 10
+
+entity.contact.collection:
+  title: 'Contacts'
+  route_name: entity.content_entity_example_contact.collection
+  base_route: system.admin_content
+  weight: 9
+
+entity.news.settings:
+  title: 'Settings'
+  route_name: entity.news.settings
+  base_route: entity.news.settings
+entity.news.view:
+  title: 'View'
+  route_name: entity.news.canonical
+  base_route: entity.news.canonical
+entity.news.edit_form:
+  title: 'Edit'
+  route_name: entity.news.edit_form
+  base_route: entity.news.canonical
+entity.news.delete_form:
+  title: 'Delete'
+  route_name: entity.news.delete_form
+  base_route: entity.news.canonical
+  weight: 10
+entity.news.collection:
+  title: 'News'
+  route_name: entity.news.collection
+  base_route: system.admin_content
+  weight: 10
+
+entity.event.settings:
+  title: 'Settings'
+  route_name: entity.event.settings
+  base_route: entity.event.settings
+entity.event.view:
+  title: 'View'
+  route_name: entity.event.canonical
+  base_route: entity.event.canonical
+entity.event.edit_form:
+  title: 'Edit'
+  route_name: entity.event.edit_form
+  base_route: entity.event.canonical
+entity.event.delete_form:
+  title: 'Delete'
+  route_name: entity.event.delete_form
+  base_route: entity.event.canonical
+  weight: 10
+entity.event.collection:
+  title: 'events'
+  route_name: entity.event.collection
+  base_route: system.admin_content
+  weight: 10
+
+entity.content_entity_example_test_entity_update_mod.settings:
+  title: 'Settings'
+  route_name: entity.content_entity_example_test_entity_update_mod.settings
+  base_route: entity.content_entity_example_test_entity_update_mod.settings
+entity.content_entity_example_test_entity_update_mod.collection:
+  title: 'test_entity_update_mods'
+  route_name: entity.content_entity_example_test_entity_update_mod.collection
+  base_route: system.admin_content
+  weight: 10
+
+entity.test_update_entity_mod.settings:
+  title: 'Settings'
+  route_name: entity.test_update_entity_mod.settings
+  base_route: entity.test_update_entity_mod.settings
+entity.test_update_entity_mod.view:
+  title: 'View'
+  route_name: entity.test_update_entity_mod.canonical
+  base_route: entity.test_update_entity_mod.canonical
+entity.test_update_entity_mod.edit_form:
+  title: 'Edit'
+  route_name: entity.test_update_entity_mod.edit_form
+  base_route: entity.test_update_entity_mod.canonical
+entity.test_update_entity_mod.delete_form:
+  title: 'Delete'
+  route_name: entity.test_update_entity_mod.delete_form
+  base_route: entity.test_update_entity_mod.canonical
+  weight: 10
+entity.test_update_entity_mod.collection:
+  title: 'test_update_entity_mods'
+  route_name: entity.test_update_entity_mod.collection
+  base_route: system.admin_content
+  weight: 10
+
+entity.test.settings:
+  title: 'Settings'
+  route_name: entity.test.settings
+  base_route: entity.test.settings
+entity.test.view:
+  title: 'View'
+  route_name: entity.test.canonical
+  base_route: entity.test.canonical
+entity.test.edit_form:
+  title: 'Edit'
+  route_name: entity.test.edit_form
+  base_route: entity.test.canonical
+entity.test.delete_form:
+  title: 'Delete'
+  route_name: entity.test.delete_form
+  base_route: entity.test.canonical
+  weight: 10
+entity.test.collection:
+  title: 'tests'
+  route_name: entity.test.collection
+  base_route: system.admin_content
+  weight: 10

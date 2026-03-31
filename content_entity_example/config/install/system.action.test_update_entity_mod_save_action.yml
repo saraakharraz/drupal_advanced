@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_entity_example
+id: test_update_entity_mod_save_action
+label: 'Save test_update_entity_mods'
+type: test_update_entity_mod
+plugin: entity:save_action:test_update_entity_mod
+configuration: {  }

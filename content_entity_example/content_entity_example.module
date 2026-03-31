@@ -1,0 +1,221 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Provides a news entity type.
+ */
+
+use Drupal\Core\Render\Element;
+use Drupal\user\UserInterface;
+use Drupal\content_entity_example\Entity\Node\ArticleNode;
+use Drupal\content_entity_example\Entity\Node\EventNode;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Validation\Plugin\Validation\Constraint\UniqueField;
+use Drupal\Core\Field\BaseFieldDefinition;
+
+/**
+ * Implements hook_theme().
+ */
+function content_entity_example_theme(): array {
+  return [
+    'news' => ['render element' => 'elements'],
+  ];
+}
+
+/**
+ * Prepares variables for news templates.
+ *
+ * Default template: news.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the news information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_news(array &$variables): void {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function content_entity_example_user_cancel($edit, UserInterface $account, $method): void {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish news.
+      $storage = \Drupal::entityTypeManager()->getStorage('news');
+      $news_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->accessCheck(FALSE)
+        ->execute();
+      foreach ($storage->loadMultiple($news_ids) as $news) {
+        $news->set('status', FALSE)->save();
+      }
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize news.
+      $storage = \Drupal::entityTypeManager()->getStorage('news');
+      $news_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->accessCheck(FALSE)
+        ->execute();
+      foreach ($storage->loadMultiple($news_ids) as $news) {
+        $news->setOwnerId(0)->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function content_entity_example_user_predelete(UserInterface $account): void {
+  // Delete news that belong to this account.
+  $storage = \Drupal::entityTypeManager()->getStorage('news');
+  $news_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->accessCheck(FALSE)
+    ->execute();
+  $storage->delete(
+    $storage->loadMultiple($news_ids)
+  );
+  // Delete old revisions.
+  $news_ids = $storage->getQuery()
+    ->allRevisions()
+    ->condition('uid', $account->id())
+    ->accessCheck(FALSE)
+    ->execute();
+  foreach (array_keys($news_ids) as $revision_id) {
+    $storage->deleteRevision($revision_id);
+  }
+}
+
+function content_entity_example_entity_bundle_info_alter(array &$bundles): void
+{
+  // Register ArticleNode as the bundle class for the 'article' node type.
+  if (isset($bundles['node']['article'])) {
+    $bundles['node']['article']['class'] = ArticleNode::class;
+  }
+  if (isset($bundles['node']['event'])) {
+    $bundles['node']['event']['class'] = EventNode::class;
+  }
+}
+  function content_entity_example_preprocess_html(array &$variables): void
+  {
+    $route_match = \Drupal::routeMatch();
+    $node = $route_match->getParameter('node');
+
+    if ($node instanceof NodeInterface && method_exists($node, 'buildShareMeta')) {
+      // Build the JSON-LD script tag render array.
+      $element = $node->buildShareMeta();
+
+      //dump($variables);
+      // Attach it to the HTML head.
+      $variables['#attached']['html_head'][] = [
+        $element,
+        'content_entity_example_share_meta',
+      ];
+    }
+  }
+
+  function content_entity_example_entity_bundle_field_info_alter(
+    array &$fields,
+    EntityTypeInterface $entity_type,
+    $bundle
+  ){
+      if($entity_type->id() === 'content_entity_example_contact' && $bundle === 'default'){
+        if(!empty($fields['name'])){
+          $fields['name']->addConstraint(UniqueField::class);
+        }
+      }
+
+}
+
+/**
+ * Implements hook_entity_base_field_info_alter().
+ */
+function content_entity_example__entity_base_field_info_alter(&$fields, EntityTypeInterface $entity_type) {
+  if ($entity_type->id() === 'user' && isset($fields['pass'])) {
+    $fields['pass']->addConstraint('PasswordPolicyConstraint');
+  }
+}
+
+
+function content_entity_example_entity_base_field_info_alter(array &$fields, EntityTypeInterface $entity_type) {
+  if ($entity_type->id() === 'node') {
+    $fields['subtitle'] = BaseFieldDefinition::create('string')
+      ->setLabel(t('Subtitle'))
+      ->setDescription(t('A subtitle for the node.'))
+      ->setSettings([
+        'max_length' => 255,
+      ])
+      ->setDisplayOptions('form', [
+        'type' => 'string_textfield',
+        'weight' => 5,
+      ])
+      ->setDisplayOptions('view', [
+        'label' => 'above',
+        'type' => 'string',
+        'weight' => 5,
+      ])
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE);
+  }
+}
+function content_entity_example_update_11001() {
+  // Ajouter un champ ou mettre à jour une table.
+  \Drupal::entityTypeManager()->getStorage('node_type')->create([
+    'type' => 'news',
+    'name' => 'News',
+  ])->save();
+}
+
+function content_entity_example_update_11002() {
+
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $entity_type = $entity_type_manager->getDefinition('event');
+
+  $entity_definition_update_manager->installEntityType($entity_type);
+
+}
+
+function content_entity_example_install() {
+  // Créer des noeuds par defaut :
+  \Drupal\node\Entity\NodeType::create([
+    'type' => 'article',
+    'name' => 'Article',
+  ])->save();
+}
+
+function content_entity_example_node_presave(NodeInterface $node) {
+  if ($node->bundle() === 'article' && $node->isNew()) {
+    $node->setTitle('HEY-' . $node->getTitle());
+  }
+}
+
+function content_entity_example_theme_suggestions_alter(array &$suggestions, array $variables, $hook) {
+  if ($hook === 'user') {
+    $suggestions[] = 'user__custom';
+  }
+}
+function content_entity_example_theme_suggestions_user_alter(array &$suggestions, array $variables) {
+  $user = $variables['elements']['#user'];
+  if ($variables['elements']['#view_mode'] === 'compact') {
+    $suggestions[] = 'user__compact';
+  }
+}
+
+
+
+

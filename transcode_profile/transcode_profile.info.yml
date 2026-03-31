@@ -1,0 +1,6 @@
+name: 'transcode_profile'
+type: module
+description: 'a transcode module'
+package: Custom
+core_version_requirement: ^10 || ^11
+configure: transcode_profile.settings

@@ -1,0 +1,30 @@
+'delete contact entity':
+  title: Delete entity content.
+'add contact entity':
+  title: Add entity content
+'view contact entity':
+  title: View entity content
+'edit contact entity':
+  title: Edit entity content
+'administer contact entity':
+  title: Administer settings
+
+administer news:
+  title: 'Administer news'
+  restrict access: true
+
+administer event:
+  title: 'Administer events'
+  restrict access: true
+
+administer content_entity_example_test_entity_update_mod:
+  title: 'Administer test_entity_update_mods'
+  restrict access: true
+
+administer test_update_entity_mod:
+  title: 'Administer test_update_entity_mods'
+  restrict access: true
+
+administer test:
+  title: 'Administer tests'
+  restrict access: true

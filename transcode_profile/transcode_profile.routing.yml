@@ -1,0 +1,39 @@
+transcode_profile.settings:
+  path: '/admin/config/media/transcode_profile/settings'
+  defaults:
+    _title: 'Transcode profile settings'
+    _form: 'Drupal\transcode_profile\Form\SettingsForm'
+  requirements:
+    _permission: 'administer site configuration'
+
+entity.video_preset.collection:
+  path: '/admin/structure/video-preset'
+  defaults:
+    _entity_list: 'video_preset'
+    _title: 'Video preset configuration'
+  requirements:
+    _permission: 'administer video_preset'
+
+entity.video_preset.add_form:
+  path: '/admin/structure/video_preset/add'
+  defaults:
+    _entity_form: 'video_preset.add'
+    _title: 'Add a video preset'
+  requirements:
+    _permission: 'administer video_preset'
+
+entity.video_preset.edit_form:
+  path: '/admin/structure/video-preset/{video_preset}'
+  defaults:
+    _entity_form: 'video_preset.edit'
+    _title: 'Edit a video preset'
+  requirements:
+    _permission: 'administer video_preset'
+
+entity.video_preset.delete_form:
+  path: '/admin/structure/video-preset/{video_preset}/delete'
+  defaults:
+    _entity_form: 'video_preset.delete'
+    _title: 'Delete a video preset'
+  requirements:
+    _permission: 'administer video_preset'

@@ -1,0 +1,70 @@
+entity.content_entity_example_contact.collection:
+  title: 'Content Entity Example: Contacts Listing'
+  route_name: entity.content_entity_example_contact.collection
+  description: 'List Contacts'
+
+content_entity_example_contact.settings:
+  title: Contact Settings
+  description: 'Configure Contact entity'
+  route_name:  content_entity_example.contact_settings
+  parent: system.admin_structure
+
+entity.news.settings:
+  title: 'News'
+  description: 'Configure a News entity type.'
+  route_name:  entity.news.settings
+  parent: system.admin_structure
+
+entity.news.collection:
+  title: 'News'
+  description: 'List of news.'
+  route_name: entity.news.collection
+  parent: system.admin_content
+
+entity.event.settings:
+  title: 'event'
+  description: 'Configure an event entity type.'
+  route_name:  entity.event.settings
+  parent: system.admin_structure
+
+entity.event.collection:
+  title: 'events'
+  description: 'List of events.'
+  route_name: entity.event.collection
+  parent: system.admin_content
+
+entity.content_entity_example_test_entity_update_mod.settings:
+  title: 'test_entity_update_mod'
+  description: 'Configure a test_entity_update_mod entity type.'
+  route_name:  entity.content_entity_example_test_entity_update_mod.settings
+  parent: system.admin_structure
+
+entity.content_entity_example_test_entity_update_mod.collection:
+  title: 'test_entity_update_mods'
+  description: 'List of test_entity_update_mods.'
+  route_name: entity.content_entity_example_test_entity_update_mod.collection
+  parent: system.admin_content
+
+entity.test_update_entity_mod.settings:
+  title: 'test_update_entity_mod'
+  description: 'Configure a test_update_entity_mod entity type.'
+  route_name:  entity.test_update_entity_mod.settings
+  parent: system.admin_structure
+
+entity.test_update_entity_mod.collection:
+  title: 'test_update_entity_mods'
+  description: 'List of test_update_entity_mods.'
+  route_name: entity.test_update_entity_mod.collection
+  parent: system.admin_content
+
+entity.test.settings:
+  title: 'test'
+  description: 'Configure a test entity type.'
+  route_name:  entity.test.settings
+  parent: system.admin_structure
+
+entity.test.collection:
+  title: 'tests'
+  description: 'List of tests.'
+  route_name: entity.test.collection
+  parent: system.admin_content

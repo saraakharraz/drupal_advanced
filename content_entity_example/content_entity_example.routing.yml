@@ -1,0 +1,67 @@
+content_entity_example.contact_settings:
+  path: '/admin/structure/content_entity_example_contact_settings'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\ContactSettingsForm'
+    _title: 'Contact settings'
+  requirements:
+    _permission: 'administer contact entity'
+
+content_entity_example.contact_add:
+  path: '/content_entity_example_contact/add'
+  defaults:
+    # Calls the form's 'add' controller, defined in the contact entity.
+    _entity_form: content_entity_example_contact.add
+    _title: 'Add contact'
+  requirements:
+    # Use the entity's access controller. _entity_create_access tells the router
+    # to use the access controller's checkCreateAccess() method instead of
+    # checkAccess().
+    _entity_create_access: 'content_entity_example_contact'
+
+entity.news.settings:
+  path: 'admin/structure/news'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\NewsSettingsForm'
+    _title: 'News'
+  requirements:
+    _permission: 'administer news'
+
+content_entity_example.fields:
+  path: '/admin/content_entity_example/fields'
+  defaults:
+    _controller: '\Drupal\content_entity_example\Controller\FieldController::getFieldDefinitions'
+    _title: 'Définitions des champs'
+  requirements:
+    _permission: 'access administration pages'
+
+entity.event.settings:
+  path: 'admin/structure/event'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\EventSettingsForm'
+    _title: 'event'
+  requirements:
+    _permission: 'administer event'
+
+entity.content_entity_example_test_entity_update_mod.settings:
+  path: 'admin/structure/content-entity-example-test-entity-update-mod'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\TestEntityUpdateModSettingsForm'
+    _title: 'test_entity_update_mod'
+  requirements:
+    _permission: 'administer content_entity_example_test_entity_update_mod'
+
+entity.test_update_entity_mod.settings:
+  path: 'admin/structure/test-update-entity-mod'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\TestUpdateEntityModSettingsForm'
+    _title: 'test_update_entity_mod'
+  requirements:
+    _permission: 'administer test_update_entity_mod'
+
+entity.test.settings:
+  path: 'admin/structure/test'
+  defaults:
+    _form: '\Drupal\content_entity_example\Form\TestSettingsForm'
+    _title: 'test'
+  requirements:
+    _permission: 'administer test'

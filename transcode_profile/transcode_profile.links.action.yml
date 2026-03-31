@@ -1,0 +1,5 @@
+entity.video_preset.add_form:
+  route_name: 'entity.video_preset.add_form'
+  title: 'Add video preset'
+  appears_on:
+    - entity.video_preset.collection

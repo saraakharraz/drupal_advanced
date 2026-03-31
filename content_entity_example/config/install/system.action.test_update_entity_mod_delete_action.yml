@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_entity_example
+id: test_update_entity_mod_delete_action
+label: 'Delete test_update_entity_mods'
+type: test_update_entity_mod
+plugin: entity:delete_action:test_update_entity_mod
+configuration: {  }
